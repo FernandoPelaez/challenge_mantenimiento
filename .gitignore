@@ -1,0 +1,22 @@
+# Credenciales y configuración privada
+secrets.toml
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Archivos locales de editores y del sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

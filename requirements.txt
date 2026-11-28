@@ -1,0 +1,14 @@
+# Machine Learning y procesamiento de datos.
+scikit-learn==1.8.0
+pandas==2.3.3
+numpy==2.3.5
+scipy==1.17.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+
+# Interfaz web y dependencias de visualización.
+streamlit==1.52.2
+pyarrow==22.0.0
+
+# Integración con inteligencia artificial.
+groq==0.37.1

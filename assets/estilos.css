@@ -1,0 +1,119 @@
+/* Distribución general y tipografía. */
+[data-testid="stMainBlockContainer"] {
+    padding-inline: clamp(1rem, 4vw, 4rem);
+    padding-bottom: 2rem;
+}
+
+[data-testid="stMainBlockContainer"] h1 {
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+[data-testid="stMainBlockContainer"] h2 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.35;
+}
+
+[data-testid="stMainBlockContainer"] h3 {
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.4;
+}
+
+/* Distribución y presentación de las tarjetas de telemetría. */
+.st-key-metricas_sensores {
+    container-name: metricas;
+    container-type: inline-size;
+}
+
+.st-key-metricas_sensores [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.st-key-metricas_sensores [data-testid="stColumn"] {
+    width: 100%;
+    min-width: 0;
+    border-radius: 0.75rem;
+}
+
+.st-key-metricas_sensores [data-testid="stMetricValue"] {
+    font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.st-key-metricas_sensores [data-testid="stMetricLabel"] {
+    font-size: 0.875rem;
+}
+
+/* Dimensiones y tipografía de los botones de navegación. */
+.st-key-generar_documento button,
+.st-key-volver_inicio button {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: normal;
+}
+
+.st-key-generar_documento button p,
+.st-key-volver_inicio button p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+/* Presentación y legibilidad del documento técnico. */
+.st-key-resultado_documento {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.st-key-resultado_documento p,
+.st-key-resultado_documento li {
+    line-height: 1.7;
+}
+
+.st-key-resultado_documento pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Distribución de métricas en contenedores de ancho reducido. */
+@container metricas (max-width: 720px) {
+    .st-key-metricas_sensores [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Distribución de métricas en contenedores estrechos. */
+@container metricas (max-width: 300px) {
+    .st-key-metricas_sensores [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Ajustes de espaciado y legibilidad para dispositivos móviles. */
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 4rem;
+        padding-inline: 1rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .st-key-generar_documento button,
+    .st-key-volver_inicio button {
+        padding: 0.5rem 0.85rem;
+    }
+
+    .st-key-resultado_documento p,
+    .st-key-resultado_documento li {
+        font-size: 0.9375rem;
+    }
+}
