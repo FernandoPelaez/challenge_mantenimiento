@@ -2,78 +2,198 @@
 
 Challenge Lab P3 · ISOF CLASS
 
-Simulación académica de mantenimiento predictivo que clasifica la telemetría de maquinaria con Random Forest y genera dictámenes u órdenes de trabajo mediante Groq. El entrenamiento, la inferencia, la integración de IA y la presentación se mantienen separados.
+Aplicación web de mantenimiento predictivo industrial que utiliza Machine Learning para clasificar el estado operativo de maquinaria mediante lecturas de sensores e inteligencia artificial generativa para elaborar dictámenes de monitoreo y órdenes de trabajo.
 
-> El dataset original contiene ejemplos sintéticos claramente separados. Los resultados de este laboratorio no acreditan capacidad predictiva en una planta real. Las órdenes generadas son orientativas y requieren revisión por personal autorizado. No usar este proyecto para controlar maquinaria ni tomar decisiones operativas de seguridad.
+El sistema utiliza Random Forest, Streamlit y Groq API, bajo una arquitectura modular que separa el entrenamiento, la inferencia, la integración de inteligencia artificial, la presentación y la navegación.
+
+## Enlaces del proyecto
+
+- Aplicación: [Streamlit Community Cloud](https://challenge-mantenimiento.streamlit.app)
+- Repositorio: [GitHub](https://github.com/FernandoPelaez/challenge_mantenimiento)
+
+## Características principales
+
+- Clasificación predictiva mediante Random Forest.
+- Monitoreo interactivo de cuatro variables de telemetría.
+- Clasificación en tres niveles de severidad.
+- Visualización de probabilidades por estado.
+- Generación de dictámenes mediante Groq API.
+- Generación de órdenes de trabajo preventivas y urgentes.
+- Asignación de folios a las órdenes de trabajo.
+- Navegación independiente entre inicio y resultados.
+- Conservación de las lecturas durante la sesión.
+- Diseño responsive para computadoras, tabletas y móviles.
+- Manejo de excepciones y tolerancia a fallos de la API.
+- Protección de credenciales mediante Streamlit Secrets.
+- Pruebas automatizadas de modelo, integración e interfaz.
+
+## Tecnologías utilizadas
+
+| Tecnología | Responsabilidad |
+| --- | --- |
+| Python 3.14 | Lenguaje de programación |
+| Pandas | Procesamiento y limpieza de datos |
+| NumPy | Operaciones numéricas |
+| Scikit-learn | Entrenamiento e inferencia del modelo |
+| Joblib | Serialización del modelo entrenado |
+| Streamlit | Interfaz web y navegación |
+| Groq API | Generación de documentos técnicos |
+| CSS | Diseño responsive |
+| Unittest | Pruebas automatizadas |
+| Git y GitHub | Control de versiones |
+| Streamlit Community Cloud | Despliegue de la aplicación |
 
 ## Estructura del proyecto
 
 ```text
 challenge_mantenimiento/
 ├── .streamlit/
-│   ├── config.toml              # Tema y configuración de Streamlit
-│   └── secrets.example.toml     # Plantilla pública sin credenciales
+│   ├── config.toml
+│   └── secrets.example.toml
+├── assets/
+│   └── estilos.css
 ├── mantenimiento/
-│   ├── __init__.py              # Paquete de la aplicación
-│   ├── dominio.py               # Clases, lecturas y contrato de variables
-│   ├── modelo.py                # Carga del modelo e inferencia independiente
-│   ├── groq_service.py          # Selección de modelos y generación de órdenes
-│   └── interfaz.py              # Componentes y estado de sesión del dashboard
+│   ├── __init__.py
+│   ├── dominio.py
+│   ├── groq_service.py
+│   ├── interfaz.py
+│   └── modelo.py
 ├── tests/
-│   ├── test_modelo.py           # Dataset, entrenamiento y casos de estrés
-│   ├── test_groq.py             # Integración simulada y resiliencia
-│   └── test_interfaz.py         # Pruebas de Streamlit con AppTest
-├── .gitignore                   # Exclusión de credenciales y archivos locales
-├── app.py                       # Punto de entrada y orquestación
-├── entrenar.py                  # Entrenamiento y exportación de Random Forest
-├── modelo_mantenimiento.pkl     # Modelo entrenado y evaluado
-├── sensores_planta.csv          # 24 registros originales + 6 añadidos
-├── requirements.txt             # Dependencias y versiones
-└── README.md                    # Instalación, pruebas y despliegue
+│   ├── test_groq.py
+│   ├── test_interfaz.py
+│   └── test_modelo.py
+├── vistas/
+│   ├── inicio.py
+│   └── resultado.py
+├── .gitignore
+├── app.py
+├── entrenar.py
+├── modelo_mantenimiento.pkl
+├── requirements.txt
+├── sensores_planta.csv
+└── README.md
 ```
 
-## 1. Preparar el entorno local
+## Arquitectura y responsabilidades
 
-Requisitos: Python **3.13**, Git y VS Code. Extraer el ZIP en una carpeta local, fuera de OneDrive. Abrir una terminal en la raíz del proyecto, donde están `app.py` y `entrenar.py`.
+| Archivo | Responsabilidad |
+| --- | --- |
+| `app.py` | Configuración global, carga de estilos y navegación. |
+| `entrenar.py` | Limpieza, entrenamiento, evaluación y exportación del modelo. |
+| `dominio.py` | Entidades, estados operativos y validaciones. |
+| `modelo.py` | Carga del modelo entrenado e inferencia predictiva. |
+| `groq_service.py` | Comunicación con Groq y generación de documentos. |
+| `interfaz.py` | Componentes visuales y gestión del estado de sesión. |
+| `inicio.py` | Pantalla principal de telemetría y diagnóstico. |
+| `resultado.py` | Visualización independiente del documento generado. |
+| `estilos.css` | Distribución visual y adaptación a diferentes pantallas. |
+| `config.toml` | Configuración del tema y comportamiento de Streamlit. |
+| `tests/` | Pruebas automatizadas del sistema. |
 
-En Windows (Git Bash):
+## 1. Instalación y configuración local
+
+### Requisitos
+
+- Python 3.14.
+- Git.
+- Visual Studio Code.
+- Una API Key de Groq.
+
+Clonar el repositorio:
 
 ```bash
-py -3.13 -m venv .venv
+git clone https://github.com/FernandoPelaez/challenge_mantenimiento.git
+cd challenge_mantenimiento
+```
+
+Crear el entorno virtual:
+
+```bash
+python -m venv .venv
+```
+
+Activar el entorno virtual en Windows mediante Git Bash:
+
+```bash
 source .venv/Scripts/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-En PowerShell, sustituir la segunda instrucción por `.\.venv\Scripts\Activate.ps1`. En Linux o macOS, usar `python3.13 -m venv .venv` y `source .venv/bin/activate`.
+En Linux o macOS:
 
-Las dependencias científicas conservan las versiones utilizadas para generar el archivo `.pkl`. Utilizar el intérprete del entorno virtual en VS Code. Si se modifica la versión de scikit-learn, volver a entrenar el modelo antes de ejecutar la aplicación. No cargar archivos `.pkl` de terceros ni de procedencia desconocida.
-
-## 2. Configurar Groq
-
-Crear una API Key personal en [GroqCloud](https://console.groq.com/keys). Copiar la plantilla `.streamlit/secrets.example.toml` a `.streamlit/secrets.toml` y completar el valor:
-
-```toml
-GROQ_API_KEY = "TU_CLAVE_PERSONAL"
+```bash
+source .venv/bin/activate
 ```
 
-En Git Bash se puede copiar el archivo con:
+Instalar las dependencias:
+
+```bash
+python -m pip install --only-binary=:all: -r requirements.txt
+```
+
+Las versiones de las dependencias se encuentran especificadas en `requirements.txt` para mantener la compatibilidad del entorno.
+
+## 2. Configuración de Groq API
+
+Crear una API Key desde [GroqCloud](https://console.groq.com/keys).
+
+Copiar la plantilla de configuración:
 
 ```bash
 cp .streamlit/secrets.example.toml .streamlit/secrets.toml
 ```
 
-El archivo `secrets.toml` se excluye del repositorio mediante `.gitignore`. No colocar la clave en `app.py`, el README ni en la plantilla. Sin una clave válida, el modelo de ML sigue funcionando y se muestra un aviso al solicitar un documento de IA.
+Configurar la credencial dentro de `.streamlit/secrets.toml`:
 
-## 3. Entrenar el modelo
+```toml
+GROQ_API_KEY = "TU_API_KEY"
+```
 
-El ZIP contiene el modelo ya entrenado. Para reproducirlo y obtener la evidencia de la actividad:
+El archivo de credenciales está excluido del repositorio mediante `.gitignore`.
+
+No almacenar credenciales reales en el código fuente, documentación ni archivos públicos.
+
+## 3. Dataset y entrenamiento del modelo
+
+El dataset `sensores_planta.csv` contiene 30 registros distribuidos de manera equilibrada.
+
+| Estado | Clasificación | Registros |
+| --- | --- | ---: |
+| 0 | Operación normal | 10 |
+| 1 | Mantenimiento preventivo | 10 |
+| 2 | Fallo crítico | 10 |
+| | Total | 30 |
+
+Se conservaron los 24 registros originales proporcionados en la actividad y se añadieron seis registros sintéticos, dos por cada estado.
+
+### Variables de entrada
+
+| Variable | Descripción | Unidad |
+| --- | --- | --- |
+| `temperatura_c` | Temperatura de la maquinaria | °C |
+| `vibracion_mms` | Nivel de vibración | mm/s |
+| `horas_operacion` | Tiempo acumulado de funcionamiento | Horas |
+| `presion_psi` | Presión de operación | PSI |
+
+La variable objetivo es `estado`, que representa el nivel de severidad.
+
+### Entrenamiento
+
+Ejecutar:
 
 ```bash
 python entrenar.py
 ```
 
-Resultados obtenidos al construir el entregable:
+El proceso realiza las siguientes operaciones:
+
+1. Carga del dataset.
+2. Limpieza y validación de registros.
+3. División estratificada de los datos.
+4. Entrenamiento de Random Forest con 100 árboles.
+5. Evaluación mediante `accuracy_score`.
+6. Exportación del modelo mediante Joblib.
+
+### Resultados del entrenamiento
 
 ```text
 Registros válidos: 30
@@ -83,85 +203,193 @@ Precisión del modelo (Accuracy): 100.00%
 Modelo exportado: modelo_mantenimiento.pkl
 ```
 
-Se usa una división estratificada 80/20, semilla 42 y Random Forest de 100 árboles. Se exporta el mismo modelo que se evaluó, siempre que supere el 80 % de accuracy. El accuracy del 100 % corresponde a solo seis muestras de prueba, no a datos de una planta real; no debe interpretarse como garantía de acierto futuro.
+| Indicador | Resultado |
+| --- | --- |
+| Algoritmo | Random Forest |
+| Número de árboles | 100 |
+| Semilla aleatoria | 42 |
+| Datos de entrenamiento | 80 % |
+| Datos de prueba | 20 % |
+| Accuracy requerido | 80 % |
+| Accuracy obtenido | 100 % |
 
-Los seis registros añadidos son sintéticos y mantienen dos nuevos ejemplos por estado. Los 24 originales se conservaron sin modificaciones.
+El accuracy obtenido corresponde a seis muestras de prueba de un dataset sintético y no garantiza el mismo rendimiento en condiciones industriales reales.
 
-## 4. Ejecutar el dashboard
+## 4. Ejecución de la aplicación
+
+Iniciar Streamlit:
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Ajustar los cuatro controles de la barra lateral. Las métricas y el diagnóstico se actualizan automáticamente. Pulsar **Generar dictamen** o **Generar orden de trabajo** para solicitar a Groq el documento correspondiente. La solicitud explícita evita consumir peticiones por cada movimiento de un control; el contenido se genera automáticamente a partir del diagnóstico.
+Acceder desde el navegador:
 
-La app solo carga `modelo_mantenimiento.pkl`, no lee el CSV ni vuelve a entrenar. Para la IA consulta `client.models.list()` y prioriza modelos de chat; si un modelo devuelve un error de inexistencia, prueba otro candidato. Las órdenes preventivas y urgentes reciben un folio local y tres acciones técnicas numeradas. Una respuesta de Groq incompleta se reporta como error controlado, sin inventar información ni ocultar el diagnóstico de ML.
+```text
+http://localhost:8501
+```
 
-## 5. Ejecutar las pruebas
+La aplicación utiliza el modelo previamente entrenado y no requiere ejecutar nuevamente el entrenamiento para realizar predicciones.
+
+## 5. Funcionamiento del sistema
+
+### Pantalla de inicio
+
+La pantalla principal permite:
+
+- Modificar las cuatro lecturas de sensores.
+- Consultar las métricas de telemetría.
+- Visualizar el diagnóstico predictivo.
+- Consultar las probabilidades de clasificación.
+- Solicitar un dictamen o una orden de trabajo.
+
+### Pantalla de resultados
+
+Después de generar correctamente un documento mediante Groq, la aplicación navega a una pantalla independiente.
+
+Dependiendo del estado operativo, presenta un dictamen de monitoreo o una orden de trabajo con los siguientes elementos:
+
+- Folio.
+- Diagnóstico.
+- Tres acciones técnicas.
+- Equipo de protección personal (EPP).
+- Modelo de inteligencia artificial utilizado.
+
+El botón **Volver al inicio** permite regresar a la pantalla principal conservando las lecturas de los sensores durante la sesión.
+
+### Estados operativos
+
+| Estado | Clasificación | Alerta | Documento |
+| --- | --- | --- | --- |
+| 0 | Operación normal | Verde | Dictamen de monitoreo |
+| 1 | Mantenimiento preventivo | Amarilla | Orden preventiva |
+| 2 | Fallo crítico | Roja | Orden urgente |
+
+## 6. Integración con inteligencia artificial
+
+El sistema utiliza Groq API para generar documentos técnicos a partir de las lecturas de sensores y el diagnóstico obtenido mediante Random Forest.
+
+La selección del modelo de inteligencia artificial se realiza dinámicamente mediante `client.models.list()`.
+
+La integración contempla:
+
+- Identificación de modelos de chat disponibles.
+- Generación de documentos según el estado operativo.
+- Validación de las respuestas.
+- Manejo de errores de autenticación.
+- Manejo de límites de peticiones.
+- Selección alternativa cuando un modelo deja de estar disponible.
+
+Si Groq presenta un error, la aplicación conserva el diagnóstico predictivo y muestra una advertencia sin interrumpir su funcionamiento.
+
+## 7. Diseño responsive
+
+La interfaz está adaptada a diferentes tamaños de pantalla mediante componentes nativos de Streamlit y una hoja de estilos CSS independiente.
+
+El diseño contempla:
+
+- Tarjetas de telemetría adaptables.
+- Distribución dinámica de columnas.
+- Botones compactos y adecuados para pantallas táctiles.
+- Tipografía y espaciados adaptativos.
+- Barra lateral plegable.
+- Visualización de documentos en pantallas de tamaño reducido.
+
+La aplicación fue probada manualmente en computadora y dispositivo móvil.
+
+## 8. Pruebas automatizadas
+
+Ejecutar la suite de pruebas:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-La suite contiene 19 pruebas: 6 del modelo, 10 de Groq con cliente simulado y 3 de interfaz con AppTest. No se necesita una API Key real para ejecutarlas.
+### Resultados
 
-**Verificación realizada en el entorno de entrega:** 16 pruebas aprobadas y 3 omitidas por falta de Streamlit. Se comprobó la inferencia real de Random Forest y la lógica del cliente simulado de Groq. No fue posible instalar Streamlit ni Groq en ese entorno; deben instalarse y probarse localmente antes de publicar. No se realizó una llamada real a Groq.
+| Categoría | Pruebas | Aprobadas |
+| --- | ---: | ---: |
+| Machine Learning | 6 | 6 |
+| Integración con Groq | 10 | 10 |
+| Interfaz | 3 | 3 |
+| Total | 19 | 19 |
 
-### Matriz de evaluación del laboratorio
+Resultado de ejecución:
 
-| Caso | Temperatura (°C) | Vibración (mm/s) | Horas | Presión (PSI) | Resultado obtenido en ML |
+```text
+Ran 19 tests in 1.056s
+
+OK
+```
+
+Las pruebas de integración utilizan respuestas simuladas de Groq. Las pruebas de interfaz utilizan AppTest y simulan la navegación entre pantallas.
+
+No se requiere una API Key real para ejecutar la suite automatizada.
+
+### Matriz de evaluación
+
+| Escenario | Temperatura | Vibración | Horas | Presión | Estado esperado |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Operación estable | 60 | 1.5 | 300 | 92 | Estado 0, 100 % |
-| Desgaste preventivo | 80 | 4.5 | 2000 | 116 | Estado 1, 100 % |
-| Sobrecarga crítica | 98 | 8.8 | 4000 | 146 | Estado 2, 100 % |
+| Operación estable | 60 | 1.5 | 300 | 92 | 0 |
+| Desgaste preventivo | 80 | 4.5 | 2000 | 116 | 1 |
+| Sobrecarga crítica | 98 | 8.8 | 4000 | 146 | 2 |
 
-Pendiente de validación visual y con API real:
+Los tres escenarios fueron aprobados mediante pruebas automatizadas con los valores establecidos en la matriz.
 
-1. Estado 0: banner verde y dictamen breve de monitoreo.
-2. Estado 1: banner amarillo y orden preventiva con folio, diagnóstico, tres acciones y EPP.
-3. Estado 2: banner rojo y orden urgente con protocolo de paro seguro y EPP.
-4. Desacoplamiento: detener el servidor, renombrar `sensores_planta.csv` temporalmente, volver a iniciar `app.py` y repetir las predicciones. Restaurar el nombre original al terminar. La inferencia sin CSV ya se comprobó con una copia aislada del modelo; esta prueba verifica la app completa.
-5. Resiliencia: sustituir temporalmente la clave por un valor inválido y solicitar un documento. Debe mantenerse el diagnóstico y mostrarse un aviso. Restaurar la clave al terminar. Los errores 401 y 429 ya se probaron con un cliente simulado; no es necesario provocar deliberadamente el límite de peticiones real.
+También se verificó la inferencia independiente del dataset, la generación real de documentos mediante Groq y la resiliencia de la aplicación ante una API Key inválida.
 
-## 6. Publicar en GitHub
+## 9. Seguridad
 
-Crear un repositorio vacío en la cuenta personal de GitHub. Desde la raíz del proyecto:
+El proyecto implementa las siguientes medidas:
 
-```bash
-git init
-git add .
-git status --short
-```
+- Almacenamiento de credenciales mediante Streamlit Secrets.
+- Exclusión de información privada mediante `.gitignore`.
+- Validación de las lecturas de sensores.
+- Manejo controlado de excepciones.
+- Separación de la inferencia y los servicios externos.
+- Invalidación de documentos cuando cambian las lecturas.
+- Exclusión de entornos virtuales, cachés y archivos temporales.
 
-Antes de crear el commit, confirmar que `secrets.toml` y `.venv/` no aparecen entre los archivos preparados, y que sí aparecen `sensores_planta.csv`, `modelo_mantenimiento.pkl`, `entrenar.py`, `app.py`, `requirements.txt` y el paquete `mantenimiento/`.
+El modelo serializado debe proceder únicamente de una fuente confiable. No se deben cargar archivos `.pkl` de procedencia desconocida.
 
-```bash
-git commit -m "Implementar sistema de mantenimiento predictivo"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-git push -u origin main
-```
+## 10. Despliegue
 
-Sustituir la URL de ejemplo por la del repositorio recién creado.
+La aplicación se encuentra publicada en Streamlit Community Cloud mediante la integración con GitHub.
 
-## 7. Desplegar en Streamlit Community Cloud
+| Configuración | Valor |
+| --- | --- |
+| Repositorio | FernandoPelaez/challenge_mantenimiento |
+| Rama | main |
+| Archivo principal | app.py |
+| Plataforma | Streamlit Community Cloud |
+| Credenciales | Streamlit Secrets |
 
-1. Iniciar sesión en [Streamlit Community Cloud](https://share.streamlit.io/) y conectar GitHub.
-2. Crear una aplicación y elegir el repositorio, la rama `main` y `app.py` como archivo principal.
-3. En **Advanced settings**, seleccionar Python **3.13** y configurar `GROQ_API_KEY` en **Secrets**, con formato TOML.
-4. Guardar y desplegar. Comprobar los tres escenarios y verificar que la URL pública funciona.
+Aplicación desplegada:
 
-Referencias oficiales: [Dependencias de Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), [Despliegue](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) y [Modelos de Groq](https://console.groq.com/docs/models).
+https://challenge-mantenimiento.streamlit.app
 
-## 8. Evidencias pendientes para entregar
+## 11. Evidencias de la actividad
 
-- [ ] Configurar la API Key personal.
-- [ ] Instalar las dependencias y ejecutar las pruebas de interfaz.
-- [ ] Probar las órdenes de trabajo con Groq real y completar la matriz visual.
-- [ ] Capturar la terminal al ejecutar `python entrenar.py` mostrando el accuracy.
-- [ ] Capturar una orden de trabajo generada en la aplicación.
-- [ ] Publicar el repositorio de GitHub.
-- [ ] Desplegar en Streamlit Cloud y verificar el acceso público.
-- [ ] Entregar las dos URL y las dos capturas solicitadas por la docente.
+- [x] Repositorio público en GitHub.
+- [x] Aplicación desplegada en Streamlit Community Cloud.
+- [x] Captura del entrenamiento y accuracy obtenido.
+- [x] Captura de una orden de trabajo generada.
+- [x] Ejecución de las pruebas automatizadas.
+- [x] Verificación de funcionamiento en dispositivos móviles.
 
-No se incluyen credenciales, URL de ejemplo como evidencias reales ni capturas simuladas.
+## Alcance académico
+
+Este proyecto fue desarrollado como parte del Challenge Lab P3 de ISOF CLASS.
+
+Los datos utilizados son sintéticos y los resultados no constituyen una validación industrial. Los documentos generados mediante inteligencia artificial son orientativos y requieren revisión por personal autorizado.
+
+El sistema no debe utilizarse para controlar maquinaria ni sustituir procedimientos industriales certificados de mantenimiento y seguridad.
+
+## Documentación oficial
+
+- [Python](https://docs.python.org/3/)
+- [Scikit-learn](https://scikit-learn.org/stable/)
+- [Pandas](https://pandas.pydata.org/docs/)
+- [Streamlit](https://docs.streamlit.io/)
+- [Groq API](https://console.groq.com/docs/)
+- [GitHub](https://docs.github.com/)
